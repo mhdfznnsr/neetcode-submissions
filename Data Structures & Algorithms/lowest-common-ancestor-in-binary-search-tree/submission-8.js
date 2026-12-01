@@ -1,0 +1,36 @@
+/**
+ * Definition for a binary tree node.
+ * class TreeNode {
+ *     constructor(val = 0, left = null, right = null) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+
+class Solution {
+    /**
+     * @param {TreeNode} root
+     * @param {TreeNode} p
+     * @param {TreeNode} q
+     * @return {TreeNode}
+     */
+    lca(root, p, q, ans) {
+        ans.value = root;
+        if (p.val < root.val && q.val < root.val){
+            this.lca(root.left,p,q,ans);
+        }
+        else if(p.val > root.val && q.val > root.val){
+            this.lca(root.right,p,q,ans)
+        }
+        return;
+    }
+    lowestCommonAncestor(root, p, q) {
+        var ans = {
+            value: root
+        }
+        this.lca(root,p,q,ans);
+        return ans.value;
+    }
+}
